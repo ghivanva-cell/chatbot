@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chatbot</title>
+</head>
+<body>
+    <h1 style="text-align: center;">SiGhivan Chat Bot</h1>
+
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <input 
+            type="text" 
+            id="userInput" 
+            placeholder="Ketik pesan Anda di sini..." 
+            style="width: 60%; padding: 10px; font-size: 16px;"
+        >
+        <button 
+            onclick="sendMessage()" 
+            style="padding: 10px 20px; font-size: 16px;"
+        >
+            Kirim
+        </button>
+    </div>
+
+   
+    <div id="chatBox" style="width: 60%; margin: 20px auto; border: 1px solid #ccc; padding: 10px; min-height: 200px;">
+       
+    </div>
+
+   
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBox = document.getElementById('chatBox');
+            const userMessage = input.value.trim();
+
+            if (userMessage !== "") {
+                // Tambahkan pesan pengguna
+                const userMsgElem = document.createElement('p');
+                userMsgElem.textContent = "Anda: " + userMessage;
+                chatBox.appendChild(userMsgElem);
+
+                // Simulasi respons bot
+                const botMsgElem = document.createElement('p');
+                botMsgElem.textContent = "Bot: Terima kasih atas pesan Anda!";
+                chatBox.appendChild(botMsgElem);
+
+                // Kosongkan input
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
