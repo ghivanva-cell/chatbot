@@ -30,27 +30,41 @@
     </div>
 
    
-    <script>
-        function sendMessage() {
-            const input = document.getElementById('userInput');
-            const chatBox = document.getElementById('chatBox');
-            const userMessage = input.value.trim();
+   <script>
+    async function sendMessage() {
+        const input = document.getElementById('userInput');
+        const chatBox = document.getElementById('chatBox');
+        const userMessage = input.value.trim();
 
-            if (userMessage !== "") {
-                // Tambahkan pesan pengguna
-                const userMsgElem = document.createElement('p');
-                userMsgElem.textContent = "Anda: " + userMessage;
-                chatBox.appendChild(userMsgElem);
+        if (userMessage !== "") {
+            const userMsgElem = document.createElement('p');
+            userMsgElem.textContent = "Anda: " + userMessage;
+            chatBox.appendChild(userMsgElem);
 
-                // Simulasi respons bot
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: userMessage })
+                });
+
+                const data = await response.json();
                 const botMsgElem = document.createElement('p');
-                botMsgElem.textContent = "Bot: Terima kasih atas pesan Anda!";
+                botMsgElem.textContent = "Bot: " + data.reply;
                 chatBox.appendChild(botMsgElem);
 
-                // Kosongkan input
-                input.value = "";
+            } catch (error) {
+                const botMsgElem = document.createElement('p');
+                botMsgElem.textContent = "Bot: Terjadi kesalahan.";
+                chatBox.appendChild(botMsgElem);
             }
+
+            input.value = "";
         }
-    </script>
+    }
+</script>
+
 </body>
 </html>
